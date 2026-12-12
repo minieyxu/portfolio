@@ -1,12 +1,10 @@
 import ReadyPage from './components/ReadyPage.jsx';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { createRoot } from 'react-dom/client';
 import { Collapsible } from '@astryxdesign/core/Collapsible';
 import { Theme } from '@astryxdesign/core/theme';
 import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 import Header from './components/Header.jsx';
-import './site.css';
-import './case-study.css';
+import styles from './case-study.css?inline';
 
 const chapters = ['Overview', 'Approach', 'Findings', 'Reflection'];
 const titleStyle =
@@ -123,7 +121,7 @@ function CaseNavigation() {
   }, []);
 
   return (
-    <header ref={header} className="sticky top-0 z-20 bg-paper">
+    <header ref={header} className="sticky top-0 z-20">
       <Header currentPage="projects" as="div" />
       <nav
         aria-label="Case study sections"
@@ -163,7 +161,7 @@ function Hero() {
       className="px-5 pt-14 pb-16 text-center sm:px-8 sm:pt-22 sm:pb-20"
     >
       <a
-        href="work.html#work"
+        href="work.html"
         className="mb-6 inline-flex min-h-11 items-center font-mono text-sm text-muted underline underline-offset-4 hover:text-seal"
       >
         ← Back to projects
@@ -409,7 +407,7 @@ function CaseStudy() {
       <footer className="flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-rule px-5 py-7 font-mono text-xs sm:text-sm">
         <a
           className="underline underline-offset-4 hover:text-seal"
-          href="work.html#work"
+          href="work.html"
         >
           ← All projects
         </a>
@@ -421,8 +419,11 @@ function CaseStudy() {
   );
 }
 
-createRoot(document.getElementById('root')).render(
-  <ReadyPage>
-    <CaseStudy />
-  </ReadyPage>,
-);
+export default function Page() {
+  return (
+    <ReadyPage>
+      <style>{styles}</style>
+      <CaseStudy />
+    </ReadyPage>
+  );
+}

@@ -12,9 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nothing+You+Could+Do&family=Ma+Shan+Zheng&family=Outfit:wght@800&display=swap"
     />
-    <style>
+    <style id="hotel-styles">
       @layer properties {
         @supports (((-webkit-hyphens: none)) and (not (margin-trim: block))) or
           ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
@@ -73,7 +73,7 @@
           --radius-xl: 0.75rem;
           --radius-2xl: 1rem;
           --default-font-family: 'DM Sans', system-ui, sans-serif;
-          --default-mono-font-family: 'IBM Plex Mono', monospace;
+          --default-mono-font-family: 'DM Sans', sans-serif;
         }
         :root {
           color-scheme: light;
@@ -678,13 +678,13 @@
           text-align: right;
         }
         .font-mono {
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: 'DM Sans', sans-serif;
         }
         .font-sans {
           font-family: 'DM Sans', system-ui, sans-serif;
         }
         .font-serif {
-          font-family: 'Instrument Serif', Georgia, serif;
+          font-family: 'DM Sans', sans-serif;
         }
         .text-3xl {
           font-size: var(--text-3xl);
@@ -975,8 +975,7 @@
         gap: 10px;
         margin-bottom: 9px;
         font:
-          400 11px/1.5 'IBM Plex Mono',
-          monospace;
+          400 11px/1.5 'DM Sans', sans-serif;
         color: var(--faded-ink);
       }
       .zoom-note {
@@ -1048,8 +1047,7 @@
       }
       .hci-reasoning h4 {
         font:
-          500 12px/1.5 'IBM Plex Mono',
-          monospace;
+          500 12px/1.5 'DM Sans', sans-serif;
         color: var(--ink);
         margin: 20px 0 9px;
       }
@@ -1105,8 +1103,7 @@
       }
       thead th {
         font:
-          500 11px/1.5 'IBM Plex Mono',
-          monospace;
+          500 11px/1.5 'DM Sans', sans-serif;
         color: var(--faded-ink);
       }
       tbody th {
@@ -1156,15 +1153,12 @@
       }
       .demo-head h4 {
         font:
-          400 28px/1.1 'Instrument Serif',
-          Georgia,
-          serif;
+          400 28px/1.1 'DM Sans', sans-serif;
         color: #000;
       }
       .badge {
         font:
-          400 10px/1.5 'IBM Plex Mono',
-          monospace;
+          400 10px/1.5 'DM Sans', sans-serif;
         color: var(--faded-ink);
       }
       .demo-tabs {
@@ -1175,8 +1169,7 @@
       .demo-tabs button,
       .save-button {
         font:
-          400 12px/1.5 'IBM Plex Mono',
-          monospace;
+          400 12px/1.5 'DM Sans', sans-serif;
         border: 1px solid var(--line);
         border-radius: 4px;
         padding: 8px 11px;
@@ -1203,9 +1196,7 @@
       }
       .hotel-card h4 {
         font:
-          400 24px/1.15 'Instrument Serif',
-          Georgia,
-          serif;
+          400 24px/1.15 'DM Sans', sans-serif;
         margin-bottom: 7px;
         color: #000;
       }
@@ -1244,8 +1235,7 @@
       }
       .lightbox-head p {
         font:
-          400 12px/1.5 'IBM Plex Mono',
-          monospace;
+          400 12px/1.5 'DM Sans', sans-serif;
         color: var(--faded-ink);
       }
       .lightbox-head button {
@@ -1253,8 +1243,7 @@
         border-radius: 4px;
         padding: 6px 12px;
         font:
-          400 13px/1.5 'IBM Plex Mono',
-          monospace;
+          400 13px/1.5 'DM Sans', sans-serif;
         cursor: pointer;
       }
       .lightbox img {
@@ -1307,16 +1296,16 @@
         }
       }
     </style>
-    <script src="./theme.js"></script>
-    <link rel="stylesheet" href="./site.css" />
+    <link rel="preload" as="image" href="./mountain-scene-2560.jpg" />
   </head>
   <body id="top">
+    <div id="root">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:z-30 focus:bg-paper focus:p-3"
       >Skip to content</a
     >
-    <header class="sticky top-0 z-20 bg-paper">
+    <header class="sticky top-0 z-20">
       <div id="case-site-header"></div>
       <nav aria-label="Case study sections" class="border-b border-rule px-3">
         <ul
@@ -1359,7 +1348,7 @@
         class="px-5 pt-14 pb-16 text-center sm:px-8 sm:pt-22 sm:pb-20"
       >
         <a
-          href="./work.html#work"
+          href="./work.html"
           class="mb-6 inline-flex min-h-11 items-center font-mono text-sm text-muted underline underline-offset-4 hover:text-seal"
           >← Back to projects</a
         >
@@ -2456,7 +2445,7 @@
     >
       <a
         class="underline underline-offset-4 hover:text-seal"
-        href="./work.html#work"
+        href="./work.html"
         >← All projects</a
       ><a class="underline underline-offset-4 hover:text-seal" href="#top"
         >Back to top ↑</a
@@ -2469,183 +2458,8 @@
       </div>
       <img alt="" />
     </dialog>
-    <script>
-      const dialog = document.querySelector('.lightbox');
-      const expanded = dialog.querySelector('img');
-      let returnFocus;
-      document.querySelectorAll('[data-enlarge]').forEach((button) =>
-        button.addEventListener('click', () => {
-          const source = button.querySelector('img');
-          returnFocus = button;
-          expanded.src = source.src;
-          expanded.alt = source.alt;
-          dialog.querySelector('.lightbox-caption').textContent = source.alt;
-          dialog.showModal();
-        }),
-      );
-      dialog
-        .querySelector('.close-lightbox')
-        .addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) {
-          const rect = dialog.getBoundingClientRect();
-          if (
-            event.clientX < rect.left ||
-            event.clientX > rect.right ||
-            event.clientY < rect.top ||
-            event.clientY > rect.bottom
-          )
-            dialog.close();
-        }
-      });
-      dialog.addEventListener('close', () => returnFocus?.focus());
-      const saved = new Map();
-      const browseTab = document.getElementById('browse-tab'),
-        savedTab = document.getElementById('saved-tab');
-      const browsePanel = document.getElementById('browse-panel'),
-        savedPanel = document.getElementById('saved-panel');
-      const live = document.querySelector('.demo-feedback');
-      function switchTab(tab) {
-        const browse = tab === browseTab;
-        browseTab.setAttribute('aria-selected', String(browse));
-        savedTab.setAttribute('aria-selected', String(!browse));
-        browseTab.tabIndex = browse ? 0 : -1;
-        savedTab.tabIndex = browse ? -1 : 0;
-        browsePanel.classList.toggle('hide', !browse);
-        savedPanel.classList.toggle('hide', browse);
-      }
-      [browseTab, savedTab].forEach((tab) => {
-        tab.addEventListener('click', () => switchTab(tab));
-        tab.addEventListener('keydown', (event) => {
-          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-            event.preventDefault();
-            const next = tab === browseTab ? savedTab : browseTab;
-            switchTab(next);
-            next.focus();
-          }
-          if (event.key === 'Home') {
-            event.preventDefault();
-            switchTab(browseTab);
-            browseTab.focus();
-          }
-          if (event.key === 'End') {
-            event.preventDefault();
-            switchTab(savedTab);
-            savedTab.focus();
-          }
-        });
-      });
-      function renderSaved() {
-        document.querySelector('.saved-count').textContent = String(saved.size);
-        const list = document.querySelector('.saved-list');
-        list.replaceChildren();
-        document
-          .querySelector('.empty-state')
-          .classList.toggle('hide', saved.size > 0);
-        for (const [name, region] of saved) {
-          const card = document.createElement('article');
-          card.className = 'hotel-card';
-          const text = document.createElement('div'),
-            title = document.createElement('h4'),
-            subtitle = document.createElement('p'),
-            button = document.createElement('button');
-          title.textContent = name;
-          subtitle.textContent = region + ' · Saved destination';
-          text.append(title, subtitle);
-          button.type = 'button';
-          button.className = 'save-button';
-          button.textContent = 'Remove';
-          button.setAttribute(
-            'aria-label',
-            'Remove ' + name + ' from saved hotels',
-          );
-          button.addEventListener('click', () =>
-            toggleSave(name, region, true),
-          );
-          card.append(text, button);
-          list.append(card);
-        }
-        document.querySelectorAll('[data-save]').forEach((button) => {
-          const active = saved.has(button.dataset.save);
-          button.setAttribute('aria-pressed', String(active));
-          button.textContent = active ? 'Saved' : 'Save';
-          button.setAttribute(
-            'aria-label',
-            (active ? 'Unsave ' : 'Save ') + button.dataset.save,
-          );
-        });
-      }
-      function toggleSave(name, region, fromSaved = false) {
-        const wasSaved = saved.has(name);
-        if (wasSaved) saved.delete(name);
-        else saved.set(name, region);
-        renderSaved();
-        live.textContent =
-          name +
-          (wasSaved
-            ? ' removed from saved hotels.'
-            : ' added to saved hotels. Open Saved hotels to revisit it.');
-        if (fromSaved) {
-          const next = document.querySelector('.saved-list button');
-          if (next) next.focus();
-          else savedTab.focus();
-        }
-      }
-      document
-        .querySelectorAll('[data-save]')
-        .forEach((button) =>
-          button.addEventListener('click', () =>
-            toggleSave(button.dataset.save, button.dataset.region),
-          ),
-        );
-
-      const closeButton = document.querySelector('.close-lightbox');
-      closeButton.textContent = 'Close';
-
-      const chapterIds = ['overview', 'approach', 'findings', 'reflection'];
-      const chapterLinks = [
-        ...document.querySelectorAll('nav[aria-label="Case study sections"] a'),
-      ];
-      let chapterFrame = false;
-      function updateChapter() {
-        const limit =
-          document.querySelector('body>header').getBoundingClientRect().bottom +
-          20;
-        let active = null;
-        for (const id of chapterIds) {
-          const section = document.getElementById(id);
-          if (section.getBoundingClientRect().top <= limit) active = id;
-        }
-        for (const link of chapterLinks) {
-          if (link.hash === '#' + active)
-            link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        }
-      }
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (chapterFrame) return;
-          chapterFrame = true;
-          requestAnimationFrame(() => {
-            updateChapter();
-            chapterFrame = false;
-          });
-        },
-        { passive: true },
-      );
-      window.addEventListener('hashchange', updateChapter);
-      window.addEventListener('resize', updateChapter);
-      updateChapter();
-      document.querySelectorAll('a[href^="#reference-"]').forEach((link) =>
-        link.addEventListener('click', () => {
-          document.querySelectorAll('.hci-details').forEach((details) => {
-            if (details.querySelector(link.getAttribute('href')))
-              details.open = true;
-          });
-        }),
-      );
-    </script>
-    <script type="module" src="./hotel-header.jsx"></script>
+    </div>
+    <div id="mountain-background" aria-hidden="true"></div>
+    <script type="module" src="./mountain-background.jsx"></script>
   </body>
 </html>

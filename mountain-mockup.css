@@ -1,0 +1,51 @@
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #173a35;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; }
+html, body {
+  background: #dce9e2;
+  overflow: hidden;
+  overscroll-behavior-y: none;
+}
+a { font: inherit; }
+
+.landing {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background: #dce9e2;
+}
+.hero {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #dce9e2;
+}
+.hero > .topbar {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

@@ -1,6 +1,5 @@
 import ReadyPage from './components/ReadyPage.jsx';
 import { useEffect } from 'react';
-import { createRoot } from 'react-dom/client';
 import Header from './components/Header.jsx';
 import lotus from './assets/projects/lotus.jpg';
 import hotel from './assets/projects/hotel.jpg';
@@ -81,8 +80,10 @@ function Projects() {
   );
 }
 
-createRoot(document.getElementById('root')).render(
-  <ReadyPage>
-    <Projects />
-  </ReadyPage>,
-);
+export default function Page() {
+  return (
+    <ReadyPage>
+      <Projects />
+    </ReadyPage>
+  );
+}

@@ -15,6 +15,8 @@ export default defineConfig({
         between: 'feeling_in_between.html',
         betweenLegacy: 'feeling_in_between_warm_editorial.html',
         hotel: 'finding-a-hotel.html',
+        mountainClassic: 'mountain-classic.html',
+        mountainMockup: 'mountain-mockup.html',
       },
     },
   },

@@ -1,111 +1,411 @@
 .about-layout #root {
-  height: 100svh;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  overflow: clip;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr auto;
+  --hand: 'Nothing You Could Do', 'Segoe Print', 'Bradley Hand', cursive;
 }
-.about-page .about {
-  width: 100%;
-  flex: none;
-  transform: scale(var(--about-scale, 1));
-  transform-origin: center;
-}
+
 .about-page {
-  width: min(100% - 40px, 900px);
-  margin-inline: auto;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  padding-block: clamp(10px, 3svh, 28px);
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
 }
-.about-intro {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(18px, 3vw, 36px);
-  margin-bottom: clamp(16px, 3.5svh, 32px);
-}
-.about-portrait {
-  flex: none;
-  width: clamp(120px, 24svh, 200px);
-  height: clamp(120px, 24svh, 200px);
-  border-radius: 50%;
-  object-fit: cover;
-}
-.about-titles {
-  text-align: center;
-}
+
 .about-page h1 {
-  margin: 0;
-  font: 400 clamp(44px, min(7.5vw, 11svh), 92px)/1.1 var(--serif);
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
-.about-name {
+
+.postcard {
+  width: min(88vw, max(640px, calc((100svh - 225px) * 1.594)), 1020px);
+  position: relative;
+  perspective: 1800px;
+  padding-bottom: 62px;
+  container-type: inline-size;
+}
+
+.postcard-paper {
+  position: relative;
+  aspect-ratio: 848 / 532;
+  transform-style: preserve-3d;
+  transform: rotateZ(-2deg);
+  transition: transform 800ms cubic-bezier(0.25, 0.72, 0.24, 1);
+}
+
+.postcard[data-flipped='true'] .postcard-paper {
+  transform: rotateZ(0.8deg) rotateY(180deg);
+}
+
+.postcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: #e9e3d9;
+  box-shadow:
+    0 18px 38px #071c1bbb,
+    0 3px 6px #122f2c55;
+}
+
+.postcard-front img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep just the printed margins of the 848 × 532 scan under the photo. */
+.postcard-front {
+  background: #dcd5ca;
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.postcard-border {
+  mask:
+    linear-gradient(black 3.75%, transparent 4.05% 96.65%, black 96.9%),
+    linear-gradient(90deg, black 1.95%, transparent 2.15% 97.5%, black 97.7%);
+}
+
+.postcard-print {
+  position: absolute;
+  inset: 4.2% 2.4% 3.6%;
+  overflow: hidden;
+  background: #eee3d2;
+  isolation: isolate;
+  mask:
+    linear-gradient(transparent, black 1px calc(100% - 1px), transparent),
+    linear-gradient(90deg, transparent, black 1px calc(100% - 1px), transparent);
+  mask-composite: intersect;
+}
+
+.postcard-photo {
+  object-fit: cover;
+  filter: brightness(1.06) contrast(0.96) saturate(0.93);
+  opacity: 0.97;
+}
+
+.postcard-print::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    url('./assets/postcard-grain.svg') repeat,
+    repeating-linear-gradient(0deg, #fff3 0 1px, #0002 1px 2px),
+    repeating-linear-gradient(90deg, #fff3 0 1px, #0002 1px 3px);
+  mix-blend-mode: soft-light;
+  opacity: 0.2;
+}
+
+.postcard-back {
+  transform: rotateY(180deg);
+  display: flex;
+  color: #20395b;
+}
+
+.postcard-half {
+  container-type: inline-size;
+  position: relative;
+  width: 50%;
+  background: var(--scan) left center / 200% 100% no-repeat;
+}
+.postcard-half + .postcard-half {
+  background-position: right center;
+}
+
+/* Cut the perforations from the paper separately from the scanned ink. */
+.postcard-stamp {
+  position: absolute;
+  width: 29.8%;
+  aspect-ratio: 126 / 150;
+  right: 4%;
+  top: 0.95%;
+  transform: rotate(1deg);
+  filter: drop-shadow(0 0.6px 0.7px #49351455);
+}
+
+.postcard-stamp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #e6dec3;
+  mask: url('./assets/stamp-edge.svg') center / 100% 100% no-repeat;
+}
+
+.postcard-stamp img {
+  position: absolute;
+  width: 108%;
+  height: 106.67%;
+  left: -4%;
+  top: -3.33%;
+  transform: rotate(-0.65deg) skewX(1.5deg);
+  clip-path: inset(7.8% 7% 6% 6.7%);
+}
+
+.postcard-note {
+  position: absolute;
+  inset: 24% 7% 9% 7%;
+  font: 400 4.8cqw/1.13 var(--hand);
+  transform: rotate(-1deg);
+}
+.postcard-half + .postcard-half .postcard-note {
+  top: 30%;
+  transform: rotate(-1.5deg);
+}
+.postcard-note p {
   margin: 0;
-  color: #b94a3d;
+}
+.postcard-note p + p {
+  margin-top: 0.5em;
+}
+.greeting {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: 1.2em;
+}
+.postcard-note [lang] {
   font:
-    400 clamp(54px, min(8vw, 12svh), 100px)/1.1 'Ma Shan Zheng',
+    0.85em 'Ma Shan Zheng',
     cursive;
 }
-.about-copy {
-  text-align: center;
-  font-size: clamp(16px, 2.4svh, 20px);
-  line-height: 1.3;
+.signature {
+  text-align: right;
+  font-size: 1.16em;
+  transform: rotate(-3deg);
 }
-.about-copy p {
-  margin: 0 0 clamp(12px, 2.8svh, 26px);
+
+.postcard-flip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #fff9e6;
+  padding: 0;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  font: 400 24px/1.25 var(--hand);
+  text-shadow: 0 1px 6px #001a16;
 }
-.about-copy p:last-child {
-  margin-bottom: 0;
+.postcard-flip > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
-.about-inline-name {
-  font-family: 'Ma Shan Zheng', cursive;
+.stack-label {
+  display: none;
 }
-.about-page + footer {
-  border-top: 1px solid var(--line);
-  padding: clamp(8px, 1.8svh, 18px) 20px;
-  text-align: center;
-  font-size: clamp(16px, 2.4svh, 20px);
-  line-height: 1.3;
+.postcard-flip:focus-visible {
+  outline-color: #fff9e6;
 }
-.about-page + footer p {
+#contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px 18px 26px;
+  color: #fff9e6;
+  font-size: 14px;
+  gap: 10px 24px;
+  text-shadow: 0 1px 5px #001a16;
+}
+#contact p {
   margin: 0;
 }
 .socials {
   display: flex;
-  justify-content: center;
-  gap: 10px;
+  gap: 12px;
 }
 .socials a {
-  text-decoration: none;
+  text-underline-offset: 4px;
 }
-.socials a:hover {
-  text-decoration: underline;
+.about-layout #mountain-background::after {
+  background: linear-gradient(transparent 30%, #041f19a8);
+  opacity: 1;
 }
-@media (max-width: 700px) {
+
+@media (max-width: 700px), (max-height: 520px) {
+  .about-layout #root {
+    height: 100svh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
   .about-page {
-    padding-block: 12px;
+    padding: 4px 0;
+    grid-template-rows: minmax(0, 1fr);
   }
-  .about-intro {
-    flex-direction: row;
-    gap: 14px;
-    margin-bottom: 18px;
+  .postcard {
+    width: 90vw;
+    height: 100%;
+    max-height: calc(116vw + 42px);
+    padding-bottom: 42px;
   }
-  .about-portrait {
-    width: clamp(64px, 20vw, 130px);
-    height: clamp(64px, 20vw, 130px);
+  .about-page {
+    overflow: clip;
   }
-  .about-page h1 {
-    font-size: clamp(30px, 6.5vw, 46px);
+  .postcard-paper,
+  .postcard[data-flipped='true'] .postcard-paper {
+    height: 100%;
+    aspect-ratio: auto;
+    transform: none;
+    transform-style: flat;
+    transition: none;
   }
-  .about-copy,
-  .about-page + footer {
-    font-size: 16px;
+  .postcard-front {
+    inset: auto 0 20%;
+    aspect-ratio: 848 / 532;
+    max-height: 90%;
+    transform: rotate(-4deg);
+    z-index: 1;
   }
-  .about-copy {
-    line-height: 1.3;
+  .postcard-back {
+    transform: translateY(-2%) rotate(5deg) scale(0.74);
+  }
+  .postcard[data-flipped='true'] .postcard-front {
+    transform: translateY(-12%) rotate(-6deg) scale(1.02);
+    z-index: -1;
+  }
+  .postcard[data-flipped='true'] .postcard-back {
+    transform: none;
+  }
+  .postcard-flip {
+    font-size: 20px;
+    z-index: 2;
+  }
+  .flip-label {
+    display: none;
+  }
+  .stack-label {
+    display: inline;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .postcard[data-shuffled='true'] .postcard-face {
+      transition:
+        transform 660ms ease-in-out,
+        z-index 0s 330ms;
+    }
+    .postcard[data-shuffled='true'] .postcard-front {
+      animation: slide-photo 660ms ease-in-out;
+    }
+    .postcard[data-shuffled='true'] .postcard-back {
+      animation: slide-note 660ms ease-in-out;
+    }
+    .postcard[data-shuffled='true'][data-flipped='false'] .postcard-front {
+      animation-name: return-photo;
+    }
+    .postcard[data-shuffled='true'][data-flipped='false'] .postcard-back {
+      animation-name: return-note;
+    }
+    .postcard-flip > span {
+      animation: postcard-hint 560ms ease;
+    }
+  }
+  .about-layout #contact {
+    padding: 8px 10px 14px;
+    gap: 5px 18px;
+    font-size: 13px;
   }
 }
 
-.about-page + footer .footer-spacer {
-  height: 1.3em;
+@media (max-width: 700px) and (orientation: portrait) {
+  .postcard {
+    max-height: calc(168vw + 42px);
+  }
+  .postcard[data-flipped='false'] .postcard-flip {
+    bottom: 11%;
+  }
+  /* Use the address side as a single sheet, with one stamp above both notes. */
+  .postcard-back {
+    display: grid;
+    grid-template-rows: 45fr 55fr;
+    padding: 39cqw 0 4cqw;
+    background: var(--scan) right 58% / 206% 180% no-repeat;
+  }
+  .postcard-back::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 42cqw;
+    background: var(--scan) right top / 206% auto no-repeat;
+    mask-image: linear-gradient(black 86%, transparent);
+  }
+  .postcard-half {
+    position: static;
+    width: 100%;
+    background: none;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    padding: 0 6%;
+  }
+  .postcard-stamp {
+    width: 30%;
+    right: 4%;
+    top: 1cqw;
+  }
+  .postcard-note {
+    position: static;
+    line-height: 1.08;
+  }
+  .postcard-note p + p {
+    margin-top: 0.32em;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .postcard-front {
+    bottom: 5%;
+  }
+  .postcard-back {
+    transform: translate(6%, -4%) rotate(4deg) scale(0.94);
+  }
+  .about-layout .topbar {
+    padding-block: 9px;
+  }
+  .postcard {
+    width: min(90vw, 115svh);
+    padding-bottom: 30px;
+  }
+  .about-layout #contact {
+    padding-block: 4px;
+    font-size: 11px;
+  }
+  .postcard-stamp {
+    height: 27%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard-paper {
+    transition: none;
+  }
+}
+
+@keyframes postcard-hint {
+  0%,
+  53% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-photo {
+  50% {
+    translate: -80% 22%;
+  }
+}
+@keyframes slide-note {
+  50% {
+    translate: 25% -4%;
+  }
+}
+@keyframes return-photo {
+  50% {
+    translate: -80% 22%;
+  }
+}
+@keyframes return-note {
+  50% {
+    translate: 25% -4%;
+  }
 }

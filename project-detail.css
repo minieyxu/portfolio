@@ -1,0 +1,211 @@
+@media screen {
+  #top header.sticky {
+    background: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-direction: row-reverse;
+  }
+
+  #top nav[aria-label='Case study sections'] {
+    padding-inline: 36px;
+    border: 0;
+  }
+
+  #top nav[aria-label='Case study sections'] ul {
+    display: flex;
+    gap: clamp(16px, 2.3vw, 36px);
+    height: auto;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+  }
+
+  #top nav a[aria-current='location'] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  #top main,
+  #top footer {
+    width: min(1120px, 92%);
+    margin-inline: auto;
+  }
+
+  #top main > section[id] {
+    background: rgb(255 252 242 / 98%);
+    scroll-margin-top: 64px;
+    padding-block: clamp(52px, 7vw, 96px);
+  }
+
+  #top main > #findings {
+    background: rgb(228 238 227 / 98%);
+  }
+
+  #top footer {
+    background: var(--paper);
+    padding-block: 32px;
+  }
+
+  #top section[aria-labelledby='case-title'] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: max(510px, 80svh);
+    padding: 0;
+    color: #fff9e6;
+  }
+
+  #top section[aria-labelledby='case-title'] > a {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  #top section[aria-labelledby='case-title'] > a:hover {
+    text-decoration: underline;
+  }
+
+  #top section[aria-labelledby='case-title'] > div {
+    padding: 120px 0 clamp(40px, 8svh, 96px);
+    text-shadow: 0 2px 18px #0a241fd9;
+  }
+
+  #top #mountain-background::after {
+    background: linear-gradient(
+      #dfefea88 12%,
+      #0d2b2433 35%,
+      #08251e88 70%,
+      #08251e55
+    );
+    opacity: 1;
+  }
+
+  #top main > section[id] :is(h2, h3, h4, p, li, blockquote) {
+    color: var(--ink);
+  }
+
+  #top main > section[id] p.font-serif {
+    font-size: clamp(23px, 2.7vw, 36px);
+    line-height: 1.25;
+  }
+
+  #top main > section[id] .text-muted,
+  #top main > section[id] .text-muted > p {
+    color: var(--faded-ink);
+  }
+
+  #top #case-title,
+  #top #case-title + p {
+    color: #fff9e6;
+  }
+
+  #case-title {
+    font: 800 clamp(42px, 7.6vw, 100px)/1 var(--display);
+    letter-spacing: -0.045em;
+  }
+
+  #case-title + p {
+    max-width: 36em;
+    margin-top: 20px;
+    font-size: clamp(18px, 1.65vw, 23px);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  #top section[aria-labelledby='case-title'] dl {
+    background: var(--paper);
+    margin: 0;
+    width: 100%;
+    color: var(--ink);
+    grid-template-columns: repeat(4, 1fr);
+    padding: 32px 1%;
+    gap: 0;
+    border-radius: 6px 6px 0 0;
+    align-items: stretch;
+  }
+
+  #top section[aria-labelledby='case-title'] dl > div {
+    display: block;
+    padding-inline: 10%;
+    text-align: left;
+  }
+
+  #top section[aria-labelledby='case-title'] dl > div + div {
+    border-left: 1px solid var(--line);
+  }
+
+  #top section[aria-labelledby='case-title'] dt {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--seal-red);
+    margin-bottom: 8px;
+  }
+
+  #top section[aria-labelledby='case-title'] dd {
+    font-size: clamp(14px, 1.25vw, 17px);
+    line-height: 1.4;
+  }
+
+  #top main > section > h2 {
+    font: 800 clamp(32px, 4.1vw, 56px)/1.07 var(--display);
+    letter-spacing: -0.035em;
+    max-width: 22ch;
+    margin-inline: auto;
+  }
+
+  #top main h3.font-serif {
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  #top blockquote {
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  @media (max-width: 800px) {
+    #top header.sticky {
+      display: block;
+    }
+    #top nav[aria-label='Case study sections'] {
+      padding: 0 20px;
+    }
+    #top nav[aria-label='Case study sections'] ul {
+      justify-content: space-between;
+      height: 40px;
+      gap: 4px;
+    }
+    #top main > section[id] {
+      scroll-margin-top: 104px;
+    }
+    #top section[aria-labelledby='case-title'] dl {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 20px;
+      padding-block: 24px;
+    }
+    #top section[aria-labelledby='case-title'] dl > div:nth-child(odd) {
+      border: 0;
+    }
+    #top section[aria-labelledby='case-title'] > div {
+      padding: 18svh 4% 6svh;
+    }
+    #top #mountain-background::after {
+      background: linear-gradient(
+        #dfefea99 15%,
+        #08251e99 32%,
+        #08251ec4 72%,
+        #08251e55
+      );
+    }
+  }
+}

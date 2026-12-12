@@ -1,5 +1,4 @@
 import ReadyPage from './components/ReadyPage.jsx';
-import { createRoot } from 'react-dom/client';
 import Header from './components/Header.jsx';
 import comingSoon from './assets/ui/coming-soon.png';
 
@@ -27,8 +26,10 @@ function Gallery() {
   );
 }
 
-createRoot(document.getElementById('root')).render(
-  <ReadyPage>
-    <Gallery />
-  </ReadyPage>,
-);
+export default function Page() {
+  return (
+    <ReadyPage>
+      <Gallery />
+    </ReadyPage>
+  );
+}

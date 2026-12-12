@@ -46,12 +46,12 @@ Static hosting publishes the contents of `dist/`. The site has five HTML entry p
 
 ## Files
 
-| Page               | HTML entry point                         | React entry point |
-| ------------------ | ---------------------------------------- | ----------------- |
-| Home               | `index.html`                             | `homepage.jsx`    |
-| Projects           | `work.html`                              | `projects.jsx`    |
-| Photo              | `photo.html`                             | `photo.jsx`       |
-| About              | `about.html`                             | `about.jsx`       |
+| Page               | HTML entry point          | React entry point |
+| ------------------ | ------------------------- | ----------------- |
+| Home               | `index.html`              | `homepage.jsx`    |
+| Projects           | `work.html`               | `projects.jsx`    |
+| Photo              | `photo.html`              | `photo.jsx`       |
+| About              | `about.html`              | `about.jsx`       |
 | Feeling In Between | `feeling_in_between.html` | `case-study.jsx`  |
 
 Each HTML entry point provides metadata and an element where React renders the page.
@@ -59,7 +59,8 @@ Each HTML entry point provides metadata and an element where React renders the p
 - `components/Header.jsx` provides shared navigation for Home, Projects, Photo, and About. Its `currentPage` prop identifies the active link. The case study has a dedicated sticky header with chapter navigation.
 - `site.css` and `theme.css` provide shared styles for the four main pages. Each page also has its own CSS file. The case study imports `case-study.css` and uses Tailwind.
 - `public/theme.js` restores the saved theme, handles theme buttons, and announces changes through the `minie-theme-change` browser event.
-- `assets/` contains images imported by React. Home uses `anni-painting.jpeg` on larger screens and `animals.jpg` on smaller screens.
+- `assets/` contains images imported by React. The original homepage landscape artwork remains available in `assets/landscape/`.
+- `garden-scene.js` creates the homepage’s original 3D garden directly with WebGL. Scrolling gently turns the view; the pavilion, flowering tree, and moon gate link to Projects, About, and Gallery. Native text links also provide keyboard navigation and remain available if WebGL is unavailable. The motion control pauses the view, and the scene respects reduced-motion preferences.
 - `woodland-reference.png` and `homepage-reference.png` are design references.
 
 ## Code checks
@@ -74,6 +75,18 @@ Prettier keeps indentation, spacing, and quotation marks consistent. ESLint catc
 | `pnpm check`        | Run lint, formatting checks, and the production build in order. |
 
 Before committing, run `pnpm format`, review the changes, and then run `pnpm check`. Fix any reported errors before saving the checkpoint.
+
+## Homepage design references
+
+The homepage keeps the existing ivory, ink, seal red, serif typography, and Chinese garden theme, reinterpreted as small stone and ceramic objects. Original geometry is generated locally; no reference site's models or artwork are reused.
+
+| Reference                                                   | Idea informing the homepage                                                      |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [Bruno Simon](https://bruno-simon.com/)                     | Treat the scene itself as navigation, with objects leading to portfolio content. |
+| [Digital Garden by Alicia](https://digitalgarden.si/about/) | Use a quiet botanical setting, muted plant colors, and day/night variations.     |
+| [Immersive Garden](https://immersive-g.com/)                | Bring a sculptural, tactile quality to an editorial layout.                      |
+
+The implementation uses native scrolling, projected HTML links, a capped rendering resolution, and redraws only when the view or theme changes. No 3D library or remote model download is required.
 
 The formatting and lint configurations exclude generated output and local package caches. Prettier also skips the pnpm lockfile, which pnpm maintains. TypeScript is installed as a dependency of the React lint tooling; the site source uses JavaScript and JSX.
 
