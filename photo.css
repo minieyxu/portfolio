@@ -1,24 +1,822 @@
-.photo-page {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  text-align: center;
-  padding: clamp(16px, 5svh, 64px) 16px clamp(16px, 8svh, 72px);
+/* Long Cang subset for the two characters on the China note. */
+@font-face {
+  font-family: 'Long Cang';
+  src: url('./assets/fonts/long-cang/china.ttf') format('truetype');
+  font-display: swap;
+  unicode-range: U+4E2D, U+56FD;
 }
-
-.photo-placeholder {
+.spread-travel aside [lang='zh-Hans'] {
+  display: inline-block;
+  font:
+    400 1.14em/1 'Long Cang',
+    'Kaiti SC',
+    cursive;
+  transform: skewX(-9deg);
+}
+.mail-root {
   display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  --hand: 'Nothing You Could Do', 'Bradley Hand', cursive;
+}
+.mail {
+  display: grid;
+  place-items: center;
   align-content: center;
-  justify-items: center;
-  gap: 4px;
-  color: #fff9e6;
-  text-shadow: 0 1px 4px #061e18;
-  font-size: clamp(16px, 2.5svh, 22px);
+  gap: 3svh;
+  padding: 2svh 0 4svh;
+  overflow-x: clip;
+}
+.mail h1 {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.mail-desk,
+.spread-travel {
+  position: relative;
+  width: min(88vw, 137svh, 1190px);
+  aspect-ratio: 1.68;
+  container-type: inline-size;
+}
+.mail-root button {
+  border: none;
+  padding: 0;
+  color: inherit;
+  background: none;
+}
+.mail-root button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 6px;
+}
+.packet,
+.souvenir,
+.spread-travel aside {
+  position: absolute;
+  rotate: var(--tilt);
+  box-shadow:
+    1px 3px 5px #13261f55,
+    2px 16px 28px #101e204d;
+}
+.packet {
+  width: 36%;
+  aspect-ratio: 1.66;
+  top: 16%;
+  left: 6%;
+  --tilt: -10deg;
+  transition:
+    translate 0.35s,
+    rotate 0.35s;
+  isolation: isolate;
+}
+.packet img {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+}
+.cover-scan {
+  position: absolute;
+  overflow: hidden;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #efe5ce;
+  filter: saturate(0.84);
+  box-shadow: 0 2px 5px #25221166;
+}
+/* Crop the checkerboard printed around the paper in the original JPEGs. */
+.packet .cover-scan img {
+  width: 126.5%;
+  height: 139%;
+  left: -13.25%;
+  top: -19.5%;
+  object-fit: fill;
+}
+.flap-seal {
+  position: absolute;
+  width: 18%;
+  left: 50%;
+  top: 72%;
+  translate: -50% -50%;
+  aspect-ratio: 675/800;
+  rotate: -6deg;
+  filter: drop-shadow(1px 2px 1px #331a204d);
+}
+.flap-seal img,
+.note-stamp img {
+  width: 100%;
+  left: 0;
+  top: 0;
+  mask:
+    radial-gradient(circle at 50% 0, transparent 19%, black 23%) 0 0 / 6.667%
+      5.56% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent 19%, black 23%) 0 100% /
+      6.667% 5.56% repeat-x,
+    linear-gradient(black 0 0) center / 100% 89% no-repeat;
+  clip-path: inset(1.4% 2% 1.4% 2%);
 }
 
-.photo-placeholder p {
+.mail-hint {
+  margin: 0;
+  font: normal clamp(17px, 1.6vw, 23px)/1.4 var(--hand);
+  color: #fffce6;
+  text-shadow:
+    0 1px 5px #0b211c,
+    0 1px 10px #0b211c;
+}
+.mail-modal {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: white;
+  overflow: auto;
+}
+.mail-modal::backdrop {
+  background: transparent;
+}
+.mail-modal[open] {
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+
+.mail-viewer div {
+  font:
+    500 15px 'DM Sans',
+    sans-serif;
+  color: white;
+  text-shadow: 0 1px 5px #142c25;
+}
+
+.spread-travel {
+  width: min(88vw, 126svh, 1180px);
+}
+.mail-root .souvenir {
+  background: #fffaf0;
+  padding: 0.7cqw;
+  cursor: zoom-in;
+  transition: scale 0.25s;
+  color: #302c26;
+}
+.souvenir img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.souvenir:first-child {
+  width: 39%;
+  height: 50%;
+  left: 3%;
+  top: 9%;
+  --tilt: -7deg;
+}
+.souvenir:nth-child(2) {
+  width: 28%;
+  height: 66%;
+  left: 39%;
+  top: 1%;
+  --tilt: 5deg;
+}
+.souvenir:nth-child(3) {
+  width: 35%;
+  height: 47%;
+  left: 63%;
+  top: 42%;
+  --tilt: -5deg;
+}
+.mail-root .souvenir:nth-child(4) {
+  width: 20%;
+  left: 46%;
+  top: 69%;
+  --tilt: 12deg;
+  padding: 0;
+}
+.souvenir:nth-child(4) img {
+  max-height: 14cqw;
+}
+.spread-travel {
+  isolation: isolate;
+}
+.spread-travel aside {
+  background: #fff3acae;
+  backdrop-filter: blur(2px);
+  color: #152d35;
+  left: 70%;
+  top: 8%;
+  width: 24%;
+  padding: 1.7cqw;
+  font: normal 1.75cqw/1.3 var(--hand);
+  --tilt: 7deg;
+  pointer-events: none;
+}
+.spread-travel aside strong {
+  display: block;
+  font-size: 2.6cqw;
+  margin-bottom: 0.6cqw;
+}
+.mail-viewer::backdrop {
+  background: #0b1816e6;
+}
+.mail-viewer img {
+  max-width: 90vw;
+  max-height: 74svh;
+  border: 7px solid ivory;
+}
+.mail-viewer div button {
+  padding: 12px 24px;
+  font-size: 22px;
+}
+@media (hover: hover) {
+  .packet:hover {
+    z-index: 3;
+  }
+  .souvenir:hover {
+    scale: 1.05;
+    z-index: 4;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .mail-desk,
+  .spread-travel {
+    aspect-ratio: 0.69;
+    width: min(86vw, 52svh);
+  }
+  .packet {
+    width: 63%;
+    top: 6%;
+    left: 5%;
+    --tilt: -7deg;
+  }
+
+  .souvenir:first-child {
+    width: 63%;
+    height: 33%;
+    left: 2%;
+    top: 3%;
+  }
+  .souvenir:nth-child(2) {
+    width: 51%;
+    height: 45%;
+    left: 47%;
+    top: 30%;
+  }
+  .souvenir:nth-child(3) {
+    width: 60%;
+    height: 31%;
+    left: 6%;
+    top: 65%;
+  }
+  .mail-root .souvenir {
+    padding: 1.25cqw;
+  }
+  .mail-root .souvenir:nth-child(4) {
+    width: 33%;
+    left: 64%;
+    top: 81%;
+  }
+  .souvenir:nth-child(4) img {
+    max-height: 26cqw;
+  }
+
+  .spread-travel aside {
+    width: 46%;
+    left: 1%;
+    top: 36%;
+    font-size: 3.8cqw;
+    padding: 3cqw;
+  }
+  .spread-travel aside strong {
+    font-size: 5cqw;
+  }
+}
+.mail-modal,
+.spread-travel {
+  cursor: zoom-out;
+}
+.mail-root .missing-scan {
+  display: grid;
+  place-items: center;
+  font:
+    13px 'DM Sans',
+    sans-serif;
+  padding: 8px;
+  color: #243a37;
+  background: #efe9db;
+}
+.packet .missing-scan {
+  position: absolute;
+  align-items: start;
+}
+
+.mail-root:has(.mail-modal[open]) .topbar,
+.mail-root:has(.mail-modal[open]) .mail-hint {
+  visibility: hidden;
+}
+.packet .flap-seal img {
+  height: 100%;
+  object-fit: contain;
+}
+.mail-pocket,
+.mail-hinge,
+.mail-flap,
+.flap-lining {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mail-pocket {
+  overflow: hidden;
+  background: #eadfc9;
+}
+.packet .mail-pocket img,
+.packet .flap-lining img {
+  width: 132.8%;
+  left: -16.4%;
+  object-fit: fill;
+}
+/* In the open scan the hinge is at 45% and the bottom edge at 90%. */
+.mail-pocket img {
+  height: 221%;
+  top: -99.5%;
+}
+.mail-hinge {
+  perspective: 1200px;
+  perspective-origin: 50% 0;
+}
+.mail-flap {
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg) scaleY(1);
+  transition: transform 560ms cubic-bezier(0.33, 0.02, 0.25, 1);
+}
+.cover-scan,
+.flap-lining {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cover-scan {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 10%,
+    53% 71%,
+    51% 73%,
+    49% 73%,
+    46% 70%,
+    0 10%
+  );
+}
+.flap-lining {
+  height: 76%;
+  overflow: hidden;
+  transform: rotateX(180deg);
+  clip-path: polygon(
+    0 100%,
+    2.8% 86%,
+    47% 2%,
+    49% 0,
+    51% 0,
+    53% 2%,
+    97% 86%,
+    100% 100%
+  );
+}
+.flap-lining img {
+  height: 288%;
+  top: -29%;
+}
+.mail-pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#3e271673, transparent 82%);
+  opacity: 0.55;
+  transition: opacity 0.42s ease;
+}
+.packet[data-open='true'] {
+  z-index: 5;
+}
+.packet[data-open='true'] .mail-pocket::after {
+  opacity: 0;
+}
+.packet[data-open='true'] .mail-flap {
+  transform: rotateX(180deg) scaleY(var(--flap-rise, 1));
+  transition-duration: 720ms;
+  transition-delay: 150ms;
+}
+/* The seal stays on the seam until the paper opens. */
+.packet .resting-cover {
+  clip-path: none;
+  transition: opacity 140ms ease 540ms;
+}
+.flap-seal {
+  transition: opacity 140ms ease 570ms;
+}
+.packet[data-open='true'] :is(.resting-cover, .flap-seal) {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.mail-root:has(.packet[data-open='true']) .packet[data-open='false'],
+body:has(.packet[data-open='true']) #mountain-background {
+  filter: blur(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mail-root .packet *,
+  .mail-root .packet *::after {
+    transition: none !important;
+  }
+}
+
+/* The stamp holds down one corner without covering the handwriting. */
+.mail-root .note-stamp {
+  position: absolute;
+  width: 32%;
+  min-width: 44px;
+  aspect-ratio: 1;
+  right: -12%;
+  top: -15%;
+  rotate: 10deg;
+  pointer-events: auto;
+  cursor: zoom-in;
+  filter: drop-shadow(1px 2px 2px #301c1644);
+  transition: scale 0.2s;
+}
+.note-stamp img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+}
+.note-stamp:is(:hover, :focus-visible) {
+  scale: 1.1;
+}
+.mail-viewer .stamp-detail {
+  width: min(65vw, 50svh, 500px);
+  height: min(65vw, 50svh, 500px);
+  object-fit: contain;
+  border: 0;
+}
+.spread-travel aside {
+  z-index: 5;
+  box-shadow:
+    1px 2px 4px #26200c35,
+    0 9px 17px #26200c22;
+}
+.spread-travel aside strong {
+  padding-right: 16%;
+}
+@media (max-aspect-ratio: 1/1) {
+  .mail-root .note-stamp {
+    right: -8%;
+    top: -12%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mail-modal[open] .spread-travel aside {
+    animation: appear-note 0.38s ease 0.8s both;
+  }
+  .mail-modal[open] .note-stamp {
+    animation: appear-note 0.22s ease 0.99s both;
+  }
+  @keyframes appear-note {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+/* Match the scan at its intrinsic aspect ratio, including in square viewers. */
+.mail-root img[data-hainan] {
+  mask: url('./assets/mail/china/stamp-edge.svg') center / contain no-repeat;
+  clip-path: none;
+}
+.packet[data-place='Mount Rainier'] {
+  left: 58%;
+  top: 56%;
+  width: 37%;
+  --tilt: 5deg;
+}
+.packet[data-place='Mount Rainier'] .flap-seal {
+  width: 15%;
+  rotate: 4deg;
+}
+.mail-root .spread-travel[data-botanical='true'] .souvenir {
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: auto;
+  --tilt: var(--angle);
+  padding: 0.55cqw;
+}
+.spread-travel[data-botanical='true'] .souvenir img {
+  height: auto;
+  max-height: none;
+}
+.mail-root .spread-travel[data-botanical='true'] .bouquet {
+  pointer-events: none;
+  user-select: none;
+  padding: 0;
+  box-shadow: none;
+  background: none;
+  filter: drop-shadow(1px 4px 3px #1b160b66);
+}
+.spread-travel[data-botanical='true'] aside {
+  left: 67%;
+  top: 68%;
+  width: 24%;
+  --tilt: 6deg;
+  background: #eee3f4db;
+}
+.spread-travel[data-botanical='true'] aside strong {
+  font-size: 2.15cqw;
+}
+[data-place='Mount Rainier'] .souvenir:nth-child(1) {
+  --x: 1%;
+  --y: 6%;
+  --w: 20%;
+  --angle: -7deg;
+}
+[data-place='Mount Rainier'] .souvenir:nth-child(2) {
+  --x: 20%;
+  --y: 10%;
+  --w: 32%;
+  --angle: 4deg;
+}
+[data-place='Mount Rainier'] .souvenir:nth-child(3) {
+  --x: 50%;
+  --y: 3%;
+  --w: 18%;
+  --angle: -5deg;
+}
+[data-place='Mount Rainier'] .souvenir:nth-child(4) {
+  --x: 68%;
+  --y: 7%;
+  --w: 22%;
+  --angle: 6deg;
+}
+[data-place='Mount Rainier'] .souvenir:nth-child(5) {
+  --x: 3%;
+  --y: 51%;
+  --w: 16%;
+  --angle: 4deg;
+}
+[data-place='Mount Rainier'] .souvenir:nth-child(6) {
+  --x: 18%;
+  --y: 54%;
+  --w: 32%;
+  --angle: -5deg;
+}
+[data-place='Mount Rainier'] .souvenir:nth-child(7) {
+  --x: 46%;
+  --y: 49%;
+  --w: 19%;
+  --angle: 7deg;
+}
+[data-place='Mount Rainier'] .souvenir:nth-child(8) {
+  --x: 77%;
+  --y: 31%;
+  --w: 25%;
+  --angle: 22deg;
+}
+@media (max-aspect-ratio: 1/1) {
+  .mail-desk .packet:first-child {
+    left: 1%;
+    width: 57%;
+    top: 4%;
+  }
+  .mail-desk .packet[data-place='Mount Rainier'] {
+    left: 37%;
+    width: 59%;
+    top: 74%;
+  }
+  .spread-travel[data-botanical='true'] aside {
+    left: 47%;
+    top: 80%;
+    width: 43%;
+    font-size: 3.3cqw;
+  }
+  .spread-travel[data-botanical='true'] aside strong {
+    font-size: 4.25cqw;
+  }
+  .mail-root
+    .spread-travel[data-botanical='true']
+    .souvenir:not(.bouquet, .fan) {
+    padding: 1cqw;
+  }
+
+  [data-place='Mount Rainier'] .souvenir:nth-child(1) {
+    --x: 0%;
+    --y: 2%;
+    --w: 34%;
+    --angle: -6deg;
+  }
+  [data-place='Mount Rainier'] .souvenir:nth-child(2) {
+    --x: 30%;
+    --y: 5%;
+    --w: 47%;
+    --angle: 6deg;
+  }
+  [data-place='Mount Rainier'] .souvenir:nth-child(3) {
+    --x: 72%;
+    --y: 2%;
+    --w: 29%;
+    --angle: -4deg;
+  }
+  [data-place='Mount Rainier'] .souvenir:nth-child(4) {
+    --x: 3%;
+    --y: 35%;
+    --w: 39%;
+    --angle: 6deg;
+  }
+  [data-place='Mount Rainier'] .souvenir:nth-child(5) {
+    --x: 69%;
+    --y: 30%;
+    --w: 30%;
+    --angle: 5deg;
+  }
+  [data-place='Mount Rainier'] .souvenir:nth-child(6) {
+    --x: 1%;
+    --y: 72%;
+    --w: 46%;
+    --angle: -5deg;
+  }
+  [data-place='Mount Rainier'] .souvenir:nth-child(7) {
+    --x: 40%;
+    --y: 32%;
+    --w: 32%;
+    --angle: -7deg;
+  }
+  [data-place='Mount Rainier'] .souvenir:nth-child(8) {
+    --x: 61%;
+    --y: 53%;
+    --w: 39%;
+    --angle: 24deg;
+  }
+}
+
+.mail-viewer .folding-fan {
+  width: min(90vw, 74svh, 1254px);
+  border: none;
+}
+.mail-root .spread-travel[data-botanical='true'] .fan {
+  padding: 0;
+  box-shadow: none;
+  background: none;
+  filter: drop-shadow(1px 4px 3px #27140855);
+}
+[data-place='China'] .spread-travel aside {
+  left: 15%;
+  top: 31%;
+  width: 18%;
+  --tilt: -7deg;
+  background: #f5e7cecf;
+}
+[data-place='China'] .spread-travel aside strong {
   margin: 0;
 }
+[data-place='China'] .spread-travel .note-stamp {
+  rotate: 9deg;
+  top: -10%;
+}
+[data-place='China'] .souvenir:nth-child(1) {
+  --x: 35%;
+  --y: 2%;
+  --w: 19%;
+  --angle: -5deg;
+}
+[data-place='China'] .souvenir:nth-child(2) {
+  --x: 53%;
+  --y: 9%;
+  --w: 28%;
+  --angle: 5deg;
+}
+[data-place='China'] .souvenir:nth-child(3) {
+  --x: 73%;
+  --y: 34%;
+  --w: 27%;
+  --angle: -7deg;
+}
+[data-place='China'] .souvenir:nth-child(4) {
+  --x: 1%;
+  --y: 56%;
+  --w: 29%;
+  --angle: -5deg;
+}
+[data-place='China'] .souvenir:nth-child(5) {
+  --x: 54%;
+  --y: 43%;
+  --w: 19%;
+  --angle: 5deg;
+}
+[data-place='China'] .souvenir:nth-child(6) {
+  --x: 27%;
+  --y: 53%;
+  --w: 30%;
+  --angle: 5deg;
+}
+[data-place='China'] .souvenir:nth-child(7) {
+  --x: 70%;
+  --y: 65%;
+  --w: 28%;
+  --angle: 4deg;
+}
+[data-place='China'] .souvenir:nth-child(8) {
+  --x: 76%;
+  --y: -4%;
+  --w: 26%;
+  --angle: -14deg;
+}
+[data-place='China'] .souvenir:nth-child(9) {
+  --x: 13%;
+  --y: 6%;
+  --w: 9.5%;
+  --angle: -18deg;
+}
+@media (max-aspect-ratio: 1/1) {
+  [data-place='China'] .spread-travel aside {
+    left: 16%;
+    top: 19%;
+    width: 32%;
+  }
 
-.photo-placeholder .coming-soon-icon {
-  filter: brightness(0) invert(1) drop-shadow(0 1px 3px #061e18);
+  [data-place='China'] .souvenir:nth-child(1) {
+    --x: 58%;
+    --y: 1%;
+    --w: 34%;
+    --angle: 5deg;
+  }
+  [data-place='China'] .souvenir:nth-child(2) {
+    --x: 3%;
+    --y: 34%;
+    --w: 45%;
+    --angle: -6deg;
+  }
+  [data-place='China'] .souvenir:nth-child(3) {
+    --x: 60%;
+    --y: 30%;
+    --w: 41%;
+    --angle: 5deg;
+  }
+  [data-place='China'] .souvenir:nth-child(4) {
+    --x: 0%;
+    --y: 58%;
+    --w: 46%;
+    --angle: 5deg;
+  }
+  [data-place='China'] .souvenir:nth-child(5) {
+    --x: 43%;
+    --y: 46%;
+    --w: 28%;
+    --angle: -4deg;
+  }
+  [data-place='China'] .souvenir:nth-child(6) {
+    --x: 66%;
+    --y: 53%;
+    --w: 35%;
+    --angle: 7deg;
+  }
+  [data-place='China'] .souvenir:nth-child(7) {
+    --x: 46%;
+    --y: 78%;
+    --w: 49%;
+    --angle: -4deg;
+  }
+  [data-place='China'] .souvenir:nth-child(8) {
+    --x: 4%;
+    --y: 75%;
+    --w: 40%;
+    --angle: -19deg;
+  }
+  [data-place='China'] .souvenir:nth-child(9) {
+    --x: 17%;
+    --y: 1%;
+    --w: 14.5%;
+    --angle: -13deg;
+  }
+}
+
+/* Gather the stems behind the lower edge of the China note. */
+.bouquet .lotus-leaf,
+.bouquet .lotus-side {
+  position: absolute;
+  transform-origin: 50% 90%;
+}
+.bouquet .lotus-leaf {
+  width: 125%;
+  left: -28%;
+  top: 27%;
+  rotate: -14deg;
+  z-index: -1;
+}
+.bouquet .lotus-side {
+  width: 76%;
+  left: 12%;
+  top: 20%;
+  rotate: 15deg;
+  transform: scaleX(-1);
 }

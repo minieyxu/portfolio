@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="675" height="800" viewBox="0 0 675 800">
+  <!-- Perforations follow the scan's slightly uneven spacing. -->
+  <defs>
+    <path id="row" d="M13 0h1m45 0h1m44 0h1m45 0h1m45 0h1m44 0h1m45 0h1m45 0h1m45 0h1m44 0h1m45 0h1m44 0h1m45 0h1m44 0h1m46 0h1"/>
+    <path id="column" d="M0 59v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1m0 44v1"/>
+    <mask id="paper" maskUnits="userSpaceOnUse" x="0" y="0" width="675" height="800">
+      <rect x="15" y="15" width="640" height="763" fill="white"/>
+      <g stroke="black" stroke-width="33" stroke-linecap="round">
+        <use href="#row" y="14"/>
+        <use href="#row" x="2" y="778"/>
+        <use href="#column" x="13"/>
+        <use href="#column" x="658"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="675" height="800" fill="white" mask="url(#paper)"/>
+</svg>
