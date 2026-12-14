@@ -160,12 +160,6 @@ function Hero() {
       aria-labelledby="case-title"
       className="px-5 pt-14 pb-16 text-center sm:px-8 sm:pt-22 sm:pb-20"
     >
-      <a
-        href="work.html"
-        className="mb-6 inline-flex min-h-11 items-center font-mono text-sm text-muted underline underline-offset-4 hover:text-seal"
-      >
-        ← Back to projects
-      </a>
       <div>
         <h1
           id="case-title"

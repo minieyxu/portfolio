@@ -14,16 +14,16 @@
   transform: skewX(-9deg);
 }
 .mail-root {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: 100svh;
+  overscroll-behavior: none;
   --hand: 'Nothing You Could Do', 'Bradley Hand', cursive;
 }
 .mail {
+  --desk-ratio: 1.68;
+  --desk-width: min(88vw, 137svh, 1190px);
   display: grid;
+  grid-template-rows: minmax(0, calc(var(--desk-width) / var(--desk-ratio)));
   place-items: center;
   align-content: center;
-  gap: 3svh;
   padding: 2svh 0 4svh;
   overflow-x: clip;
 }
@@ -31,7 +31,12 @@
   position: absolute;
   clip-path: inset(50%);
 }
-.mail-desk,
+.mail-desk {
+  position: relative;
+  height: 100%;
+  aspect-ratio: var(--desk-ratio);
+  container-type: inline-size;
+}
 .spread-travel {
   position: relative;
   width: min(88vw, 137svh, 1190px);
@@ -45,7 +50,7 @@
   background: none;
 }
 .mail-root button:focus-visible {
-  outline: 3px solid white;
+  outline: 2px solid #173a35;
   outline-offset: 6px;
 }
 .packet,
@@ -60,7 +65,7 @@
 .packet {
   width: 36%;
   aspect-ratio: 1.66;
-  top: 16%;
+  top: 10%;
   left: 6%;
   --tilt: -10deg;
   transition:
@@ -116,12 +121,20 @@
 }
 
 .mail-hint {
+  position: absolute;
+  inset: 51% auto auto 50%;
+  translate: -50% -50%;
+  rotate: -4deg;
   margin: 0;
-  font: normal clamp(17px, 1.6vw, 23px)/1.4 var(--hand);
+  pointer-events: none;
+  white-space: nowrap;
+  font: normal min(3.65cqw, 44px)/1.2 var(--hand);
   color: #fffce6;
-  text-shadow:
-    0 1px 5px #0b211c,
-    0 1px 10px #0b211c;
+}
+@media (max-aspect-ratio: 1/1) {
+  .mail-hint {
+    font-size: min(8.5cqw, 42px);
+  }
 }
 .mail-modal {
   border: 0;
@@ -155,8 +168,7 @@
   width: min(88vw, 126svh, 1180px);
 }
 .mail-root .souvenir {
-  background: #fffaf0;
-  padding: 0.7cqw;
+  padding: 0;
   cursor: zoom-in;
   transition: scale 0.25s;
   color: #302c26;
@@ -224,7 +236,6 @@
 .mail-viewer img {
   max-width: 90vw;
   max-height: 74svh;
-  border: 7px solid ivory;
 }
 .mail-viewer div button {
   padding: 12px 24px;
@@ -240,7 +251,10 @@
   }
 }
 @media (max-aspect-ratio: 1/1) {
-  .mail-desk,
+  .mail {
+    --desk-ratio: 0.69;
+    --desk-width: min(86vw, 52svh);
+  }
   .spread-travel {
     aspect-ratio: 0.69;
     width: min(86vw, 52svh);
@@ -312,9 +326,26 @@
   align-items: start;
 }
 
-.mail-root:has(.mail-modal[open]) .topbar,
-.mail-root:has(.mail-modal[open]) .mail-hint {
+.mail-root:has(.mail-modal[open]) .topbar {
   visibility: hidden;
+}
+.mail-hint-open {
+  top: calc(50% - 41.5svh - 30px);
+  color: #173a35;
+}
+.mail-hint-open,
+.mail-root:has(.mail-modal[open]) .mail-hint {
+  opacity: 0;
+}
+.mail-root:has(.mail-modal[open]) .mail-hint-open {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The top greeting leaves immediately with the native dialog. */
+  .mail-hint:not(.mail-hint-open),
+  .mail-root:has(.mail-modal[open]) .mail-hint-open {
+    transition: opacity 260ms ease-in-out;
+  }
 }
 .packet .flap-seal img {
   height: 100%;
@@ -420,8 +451,12 @@
   opacity: 0;
   transition-delay: 0s;
 }
-.mail-root:has(.packet[data-open='true']) .packet[data-open='false'],
+.mail-root:has(.packet[data-open='true']) .packet[data-open='false'] {
+  filter: blur(3px);
+}
+/* Extend the blurred scene past the viewport so the paper never shows through. */
 body:has(.packet[data-open='true']) #mountain-background {
+  scale: 1.06;
   filter: blur(3px);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -497,7 +532,7 @@ body:has(.packet[data-open='true']) #mountain-background {
 }
 .packet[data-place='Mount Rainier'] {
   left: 58%;
-  top: 56%;
+  top: 59%;
   width: 37%;
   --tilt: 5deg;
 }
@@ -511,7 +546,6 @@ body:has(.packet[data-open='true']) #mountain-background {
   width: var(--w);
   height: auto;
   --tilt: var(--angle);
-  padding: 0.55cqw;
 }
 .spread-travel[data-botanical='true'] .souvenir img {
   height: auto;

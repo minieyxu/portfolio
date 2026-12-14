@@ -141,11 +141,10 @@ export function mountHotel() {
   const chapterLinks = [
     ...document.querySelectorAll('nav[aria-label="Case study sections"] a'),
   ];
+  const navigation = document.querySelector('#root > header');
   let chapterFrame = 0;
   function updateChapter() {
-    const limit =
-      document.querySelector('#root > header').getBoundingClientRect().bottom +
-      20;
+    const limit = navigation.getBoundingClientRect().bottom + 20;
     let active = null;
     for (const id of chapterIds) {
       const section = document.getElementById(id);

@@ -6,6 +6,8 @@ import front from './assets/postcard-front.webp';
 import back from './assets/postcard-back.webp';
 import stamp from './assets/postcard-stamp.png';
 
+export const previewImages = [front, photo, stamp, back];
+
 function Postcard() {
   const [flipped, setFlipped] = useState(false);
   const [shuffled, setShuffled] = useState(false);

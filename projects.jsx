@@ -2,8 +2,10 @@ import ReadyPage from './components/ReadyPage.jsx';
 import { useEffect } from 'react';
 import Header from './components/Header.jsx';
 import lotus from './assets/projects/lotus.jpg';
-import hotel from './assets/projects/hotel.jpg';
+import hotel from './assets/projects/hotel-preview.jpg';
 import comingSoon from './assets/ui/coming-soon.png';
+
+export const previewImages = [lotus, hotel, comingSoon];
 
 function Projects() {
   useEffect(() => {

@@ -115,7 +115,7 @@ html:has(.landing) {
   clip-path: inset(50%);
 }
 
-body:has(.projects-page, .photo-page) #mountain-background::after {
+body:has(.photo-page) #mountain-background::after {
   opacity: 1;
   background:
     radial-gradient(ellipse 28% 29% at 50% 24%, #0b29244d, transparent),
@@ -123,6 +123,14 @@ body:has(.projects-page, .photo-page) #mountain-background::after {
 }
 
 .projects-heading h1,
+#top #case-title {
+  margin: 0;
+  color: #fff9e6;
+  font: 800 clamp(42px, 7.6vw, 100px)/1 var(--display);
+  letter-spacing: -0.045em;
+  text-shadow: 0 2px 10px #0a241f99;
+}
+
 .photo-page h1 {
   margin: 0;
   color: #fff9e6;
@@ -141,16 +149,23 @@ body:has(.projects-page, .photo-page) #mountain-background::after {
   }
 }
 
+/* Keep navigation in place while the next page decodes its images. */
+[aria-busy='true'] > .topbar {
+  visibility: visible;
+}
+
 /* Reveal the foreground once the scene and page assets are ready. */
-body:not(:has(#mountain-background :is(.scene-canvas[data-ready], .scene-fallback)))
-  :is(.postcard, .projects-page, .photo-page) {
+body:not(
+    :has(#mountain-background :is(.scene-canvas[data-ready], .scene-fallback))
+  )
+  :is(.postcard, .projects-page, .photo-page, .mail) {
   visibility: hidden;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   body:has(#mountain-background :is(.scene-canvas[data-ready], .scene-fallback))
     [aria-busy='false']
-    :is(.postcard, .projects-page, .photo-page) {
+    :is(.postcard, .projects-page, .photo-page, .mail) {
     animation: reveal-foreground 360ms ease-out;
   }
 }

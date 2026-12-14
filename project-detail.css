@@ -1,10 +1,14 @@
 @media screen {
   #top header.sticky {
-    background: transparent;
+    position: sticky;
+    top: 0;
+    z-index: 20;
     display: flex;
+    flex-direction: row-reverse;
     justify-content: space-between;
     align-items: baseline;
-    flex-direction: row-reverse;
+    background: transparent;
+    text-shadow: none;
   }
 
   #top nav[aria-label='Case study sections'] {
@@ -48,41 +52,18 @@
   }
 
   #top section[aria-labelledby='case-title'] {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: max(510px, 80svh);
     padding: 0;
     color: #fff9e6;
-  }
-
-  #top section[aria-labelledby='case-title'] > a {
-    position: absolute;
-    left: 0;
-    top: 14px;
-    font-size: 13px;
-    text-decoration: none;
-    color: var(--ink);
-  }
-
-  #top section[aria-labelledby='case-title'] > a:hover {
-    text-decoration: underline;
+    text-align: center;
   }
 
   #top section[aria-labelledby='case-title'] > div {
-    padding: 120px 0 clamp(40px, 8svh, 96px);
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: min(740px, calc(78svh - 64px));
+    padding: clamp(44px, 7svh, 80px) 2%;
     text-shadow: 0 2px 18px #0a241fd9;
-  }
-
-  #top #mountain-background::after {
-    background: linear-gradient(
-      #dfefea88 12%,
-      #0d2b2433 35%,
-      #08251e88 70%,
-      #08251e55
-    );
-    opacity: 1;
   }
 
   #top main > section[id] :is(h2, h3, h4, p, li, blockquote) {
@@ -99,18 +80,14 @@
     color: var(--faded-ink);
   }
 
-  #top #case-title,
   #top #case-title + p {
     color: #fff9e6;
   }
 
-  #case-title {
-    font: 800 clamp(42px, 7.6vw, 100px)/1 var(--display);
-    letter-spacing: -0.045em;
-  }
-
   #case-title + p {
     max-width: 36em;
+    margin-inline: auto;
+    text-wrap: balance;
     margin-top: 20px;
     font-size: clamp(18px, 1.65vw, 23px);
     font-weight: 500;
@@ -188,6 +165,10 @@
     #top main > section[id] {
       scroll-margin-top: 104px;
     }
+    #top section[aria-labelledby='case-title'] > div {
+      min-height: calc(78svh - 100px);
+      padding: 40px 3%;
+    }
     #top section[aria-labelledby='case-title'] dl {
       grid-template-columns: repeat(2, 1fr);
       row-gap: 20px;
@@ -196,16 +177,32 @@
     #top section[aria-labelledby='case-title'] dl > div:nth-child(odd) {
       border: 0;
     }
-    #top section[aria-labelledby='case-title'] > div {
-      padding: 18svh 4% 6svh;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Wait for ReadyPage on the React study. The hotel markup is ready immediately. */
+  #top [data-project-entry] > main,
+  #top [data-project-entry] > [aria-busy='false'] > main {
+    animation: project-arrival 340ms cubic-bezier(0.22, 0.75, 0.3, 1);
+  }
+
+  #top [data-project-entry] .topbar {
+    visibility: visible;
+  }
+
+  #top [data-project-entry] nav[aria-label='Case study sections'] {
+    animation: reveal-foreground 260ms ease-out;
+  }
+
+  @keyframes project-arrival {
+    from {
+      opacity: 0;
+      translate: 0 9px;
     }
-    #top #mountain-background::after {
-      background: linear-gradient(
-        #dfefea99 15%,
-        #08251e99 32%,
-        #08251ec4 72%,
-        #08251e55
-      );
+    to {
+      opacity: 1;
+      translate: 0 0;
     }
   }
 }
