@@ -233,22 +233,6 @@ export default function Gallery() {
             ))}
           {unsealed && trip.decoration && (
             <span className="souvenir bouquet" aria-hidden="true">
-              {trip.leaf && (
-                <>
-                  <img
-                    className="lotus-side"
-                    src={trip.decoration}
-                    alt=""
-                    draggable={false}
-                  />
-                  <img
-                    className="lotus-leaf"
-                    src={trip.leaf}
-                    alt=""
-                    draggable={false}
-                  />
-                </>
-              )}
               <img src={trip.decoration} alt="" draggable={false} />
             </span>
           )}

@@ -70,7 +70,8 @@
   --tilt: -10deg;
   transition:
     translate 0.35s,
-    rotate 0.35s;
+    rotate 0.35s,
+    filter 420ms ease-in-out;
   isolation: isolate;
 }
 .packet img {
@@ -451,15 +452,25 @@
   opacity: 0;
   transition-delay: 0s;
 }
-.mail-root:has(.packet[data-open='true']) .packet[data-open='false'] {
-  filter: blur(3px);
+.mail-root:has(.mail-modal[open]) .packet[data-open='false'] {
+  filter: blur(1.5px);
 }
-/* Extend the blurred scene past the viewport so the paper never shows through. */
-body:has(.packet[data-open='true']) #mountain-background {
-  scale: 1.06;
-  filter: blur(3px);
+/* Fade a transparent blur layer over the fixed scene without scaling it. */
+body:has(.mail-root) #mountain-background::after {
+  background: transparent;
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+}
+body:has(.mail-modal[open]) #mountain-background::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.mail-root) #mountain-background::after {
+    transition: opacity 420ms ease-in-out;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
+  .mail-root .packet,
   .mail-root .packet *,
   .mail-root .packet *::after {
     transition: none !important;
@@ -546,6 +557,39 @@ body:has(.packet[data-open='true']) #mountain-background {
   width: var(--w);
   height: auto;
   --tilt: var(--angle);
+}
+/* Keep the grain behind the photograph, on the paper only. */
+.mail-root .spread-travel .souvenir:not(.bouquet, .fan) {
+  --rim: clamp(5px, 0.8cqw, 9px);
+  padding: var(--rim);
+  background: var(--print-paper, #fff6e2);
+  isolation: isolate;
+}
+.spread-travel .souvenir:not(.bouquet, .fan)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('./assets/postcard-grain.svg');
+  background-size: var(--grain-size, 175px);
+  opacity: var(--grain-strength, 0.17);
+  pointer-events: none;
+}
+.spread-travel .souvenir:is(:nth-child(3), :nth-child(5)) {
+  --print-paper: #f2e2c4;
+  --grain-size: 210px;
+  --grain-strength: 0.23;
+}
+.mail-root
+  .spread-travel
+  .souvenir:is(:nth-child(1), :nth-child(3), :nth-child(6)) {
+  --rim: clamp(7px, 1cqw, 12px);
+}
+.mail-root .spread-travel .souvenir:nth-child(2) {
+  padding-bottom: calc(var(--rim) * 1.85);
+}
+.mail-root .spread-travel .souvenir:nth-child(7) {
+  padding-bottom: calc(var(--rim) * 2.4);
 }
 .spread-travel[data-botanical='true'] .souvenir img {
   height: auto;
@@ -637,12 +681,6 @@ body:has(.packet[data-open='true']) #mountain-background {
   .spread-travel[data-botanical='true'] aside strong {
     font-size: 4.25cqw;
   }
-  .mail-root
-    .spread-travel[data-botanical='true']
-    .souvenir:not(.bouquet, .fan) {
-    padding: 1cqw;
-  }
-
   [data-place='Mount Rainier'] .souvenir:nth-child(1) {
     --x: 0%;
     --y: 2%;
@@ -765,10 +803,10 @@ body:has(.packet[data-open='true']) #mountain-background {
   --w: 26%;
   --angle: -14deg;
 }
-[data-place='China'] .souvenir:nth-child(9) {
-  --x: 13%;
-  --y: 6%;
-  --w: 9.5%;
+[data-place='China'] .bouquet {
+  --x: 6%;
+  --y: 4.5%;
+  --w: 18.5%;
   --angle: -18deg;
 }
 @media (max-aspect-ratio: 1/1) {
@@ -826,31 +864,10 @@ body:has(.packet[data-open='true']) #mountain-background {
     --w: 40%;
     --angle: -19deg;
   }
-  [data-place='China'] .souvenir:nth-child(9) {
-    --x: 17%;
-    --y: 1%;
-    --w: 14.5%;
-    --angle: -13deg;
+  [data-place='China'] .bouquet {
+    --x: 1.5%;
+    --y: 2%;
+    --w: 31%;
+    --angle: -15deg;
   }
-}
-
-/* Gather the stems behind the lower edge of the China note. */
-.bouquet .lotus-leaf,
-.bouquet .lotus-side {
-  position: absolute;
-  transform-origin: 50% 90%;
-}
-.bouquet .lotus-leaf {
-  width: 125%;
-  left: -28%;
-  top: 27%;
-  rotate: -14deg;
-  z-index: -1;
-}
-.bouquet .lotus-side {
-  width: 76%;
-  left: 12%;
-  top: 20%;
-  rotate: 15deg;
-  transform: scaleX(-1);
 }

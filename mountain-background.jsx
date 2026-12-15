@@ -99,7 +99,7 @@ function warmNavigation() {
         .catch(() => warmed.delete(name));
     }
     if (!onHome) return;
-    void document.fonts.load('400 20px "Long Cang"', '中国').catch(() => {});
+    void document.fonts.load('400 20px "Long Cang"', '中国徐妍翎').catch(() => {});
     void document.fonts.load('400 20px "Nothing You Could Do"').catch(() => {});
   };
   const schedule = () => {

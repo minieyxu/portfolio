@@ -164,10 +164,19 @@
   margin-bottom: 0.25em;
   font-size: 1.2em;
 }
-.postcard-note [lang] {
+@font-face {
+  font-family: 'Long Cang';
+  src: url('./assets/fonts/long-cang/name.ttf') format('truetype');
+  font-display: swap;
+  unicode-range: U+5F90, U+598D, U+7FCE;
+}
+.postcard-note [lang='zh-Hant'] {
+  display: inline-block;
   font:
-    0.85em 'Ma Shan Zheng',
+    400 1.14em/1 'Long Cang',
+    'Kaiti SC',
     cursive;
+  transform: skewX(-9deg);
 }
 .signature {
   text-align: right;

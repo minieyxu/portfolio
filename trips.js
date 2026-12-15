@@ -6,8 +6,7 @@ import koi from './assets/mail/china/koi.jpg';
 import heart from './assets/mail/china/heart.jpg';
 import lakeView from './assets/mail/china/lake.jpg';
 import fan from './assets/mail/china/fan.png';
-import lotusLeaf from './assets/mail/china/lotus-leaf.png';
-import lotus from './assets/mail/china/lotus.png';
+import lotus from './assets/mail/china/lotus2.png';
 import hainan from './assets/mail/HainanStamp.jpg';
 import postcardStamp from './assets/postcard-stamp.png';
 import redSeal from './assets/seal.png';
@@ -29,7 +28,6 @@ export default [
     note: '中国',
     noteLang: 'zh-Hans',
     decoration: lotus,
-    leaf: lotusLeaf,
     fan,
     photos: [
       [pavilions, 'Lantern-lit rooftops at night'],
